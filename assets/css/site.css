@@ -998,6 +998,44 @@ code {
 
 .post-body blockquote > :last-child { margin-bottom: 0; }
 
+/* A second voice inside a post: text from a different author.
+   Inverted, monospaced and inset so it can't be read as part of the article. */
+.post-body .guest-note {
+  margin: var(--space-3xl) var(--space-2xl) var(--space-xl);
+  padding: var(--space-xl);
+  border-top: 6px solid var(--color-accent);
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+  font: 400 var(--text-sm)/1.75 var(--font-outlier);
+}
+
+/* Same dark panel family, distinct edge so two guest voices don't read as one block. */
+.post-body .guest-note--cursor {
+  margin-top: var(--space-xl);
+  border-top: 0;
+  border-left: 6px solid var(--color-accent);
+  background: color-mix(in oklch, var(--color-ink) 88%, var(--color-accent));
+}
+
+.guest-note > :last-child { margin-bottom: 0; }
+.post-body .guest-note__kicker {
+  display: inline-block;
+  margin-bottom: var(--space-lg);
+  padding: var(--space-3xs) var(--space-xs);
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.post-body .guest-note__title { margin: 0 0 var(--space-lg); color: inherit; font: 500 var(--text-xl)/1.3 var(--font-outlier); }
+.post-body .guest-note__signature { margin-top: var(--space-xl); padding-top: var(--space-md); border-top: var(--rule-hair) dashed var(--color-on-ink-muted); text-align: right; }
+.post-body .guest-note code { padding: 0; background: transparent; color: var(--color-on-ink-muted); }
+
+@media (max-width: 60rem) {
+  .post-body .guest-note { margin-inline: 0; padding: var(--space-lg) var(--space-md); }
+}
+
 .post-body pre {
   overflow-x: auto;
   padding: var(--space-md);
