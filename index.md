@@ -2,7 +2,9 @@
 title: Dashboard
 seo_title: Alvagante
 description: Personal dashboard by Alessandro Franceschi with curated links, AI engineering notes, and daily AI-assisted news digests on AI, security, IT, technology, gaming, science, geopolitics, and economy.
-body_class: home
+body_class: home chronicle-page
+extra_css: [/assets/css/chronicles.css]
+extra_js: [/assets/js/chronicles.js]
 ---
 
 {% assign source_count = 0 %}
@@ -21,7 +23,7 @@ body_class: home
   {% assign latest_categories = latest.items | map: "category" | uniq | sort %}
 {% endif %}
 
-<section class="masthead" aria-label="Projects and AI Engineer notes">
+<section class="masthead" aria-label="Projects and AI Engineer Blog">
   <div class="container masthead__grid">
     <div class="masthead__col">
       <div class="masthead__head">
@@ -59,13 +61,13 @@ body_class: home
     </div>
     <div class="masthead__col">
       <div class="masthead__head">
-        <h2 id="home-blog-title">AI Engineer</h2>
+        <h2 id="home-blog-title">AI Engineer Blog</h2>
         <a href="{{ '/ai-engineer/' | relative_url }}">Open section</a>
       </div>
       {% assign blog_posts = site.ai-blog | sort: 'date' | reverse %}
       {% if blog_posts.size > 0 %}
         <ul class="compact-list compact-list--dated">
-          {% for post in blog_posts limit:5 %}
+          {% for post in blog_posts limit:7 %}
             <li>
               <time class="num" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d %b %Y" }}</time>
               <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
@@ -79,6 +81,30 @@ body_class: home
   </div>
 </section>
 
+{% if latest %}
+{% assign paper_date = latest_pair[0] %}
+{% assign paper_editions = site.chronicles | sort: "digest_date" %}
+{% assign paper_no = paper_editions.size %}
+<script>
+  // Runs before the news is painted: ?view= wins, then the remembered choice, then the newspaper.
+  (() => {
+    let view = new URLSearchParams(location.search).get("view");
+    try { view = view || localStorage.getItem("home-view"); } catch {}
+    document.documentElement.dataset.homeView = view === "list" ? "list" : "paper";
+  })();
+</script>
+<div class="chronicle-toolbar" data-home-view-toolbar>
+  <a class="home-paper" href="{{ '/news/' | relative_url }}" data-home-view-set="list">Switch to list view</a>
+  <a class="home-list" href="{{ '/' | relative_url }}" data-home-view-set="paper">Switch to newspaper view</a>
+  <a class="home-paper" href="{{ '/chronicles/' | append: paper_date | append: '/' | relative_url }}">Edition of {{ paper_date }}</a>
+  <button type="button" class="chronicle-toolbar__pdf home-paper" data-chronicle-pdf data-chronicle-filename="alvagante-chronicles-{{ paper_date }}" title="Opens the print dialog: choose &ldquo;Save as PDF&rdquo; as destination">Download PDF</button>
+</div>
+<div class="home-paper">
+{% include chronicle.html date=paper_date edition_no=paper_no %}
+</div>
+{% endif %}
+
+<div{% if latest %} class="home-list"{% endif %}>
 <section class="front" aria-labelledby="front-title">
   <div class="container front__grid">
     <div class="front__text">
@@ -167,6 +193,7 @@ body_class: home
     {% endif %}
   </div>
 </section>
+</div>
 
 {% assign total_links = 0 %}
 {% assign category_count = 0 %}

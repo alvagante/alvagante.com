@@ -1,0 +1,162 @@
+{%- comment -%}
+  The newspaper itself, shared by _layouts/chronicle.html and the home page.
+  Params: date (digest key, "YYYY-MM-DD"), edition_no.
+  Front page: lead story (best-ranked item with an original picture) plus the
+  top story of every other section. Inner pages: one per section, front-page
+  stories not repeated. Print stylesheet turns it into a paged PDF.
+  Deliberately does NOT use the data-news-* markers of _includes/news-day.html.
+{%- endcomment -%}
+{%- assign paper = site.chronicles_paper -%}
+{%- assign paper_name = paper.name | default: "Alvagante Chronicles" -%}
+{%- assign date = include.date -%}
+{%- assign edition_no = include.edition_no -%}
+{%- assign digest = site.data.generated.news[date] -%}
+{%- assign ranked = digest.items | sort: "relevance" | reverse -%}
+
+{%- comment -%} Section order: configured list, then any unexpected categories. {%- endcomment -%}
+{%- assign present = ranked | map: "category" | uniq -%}
+{%- assign sections = "" | split: "" -%}
+{%- for s in paper.sections -%}{%- if present contains s -%}{%- assign sections = sections | push: s -%}{%- endif -%}{%- endfor -%}
+{%- for s in present -%}{%- unless sections contains s -%}{%- assign sections = sections | push: s -%}{%- endunless -%}{%- endfor -%}
+
+{%- comment -%}
+  Lead: best-ranked story among the top 40 with a real picture and a summary
+  worth reading; falls back to any pictured story, then to the top story.
+{%- endcomment -%}
+{%- assign lead = nil -%}
+{%- assign lead_fallback = nil -%}
+{%- for item in ranked limit: 40 -%}
+  {%- include chronicle-image.html item=item -%}
+  {%- if chron_img != "" -%}
+    {%- assign lead_text = item.summary | default: "" | strip_html | normalize_whitespace -%}
+    {%- if lead_text.size >= 160 -%}{%- assign lead = item -%}{%- break -%}{%- endif -%}
+    {%- if lead_fallback == nil -%}{%- assign lead_fallback = item -%}{%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if lead == nil -%}{%- assign lead = lead_fallback | default: ranked.first -%}{%- endif -%}
+{%- assign used = "|" | append: lead.url | append: "|" -%}
+
+{%- comment -%} Front page: top story of every other section, in rank order. {%- endcomment -%}
+{%- assign front = "" | split: "" -%}
+{%- assign front_cats = "|" | append: lead.category | append: "|" -%}
+{%- for item in ranked -%}
+  {%- assign cat_key = "|" | append: item.category | append: "|" -%}
+  {%- unless front_cats contains cat_key -%}
+    {%- assign front = front | push: item -%}
+    {%- assign front_cats = front_cats | append: item.category | append: "|" -%}
+    {%- assign used = used | append: item.url | append: "|" -%}
+  {%- endunless -%}
+{%- endfor -%}
+
+{%- comment -%} Under the lead: next four best-ranked pictured stories, any section. {%- endcomment -%}
+{%- assign band = "" | split: "" -%}
+{%- for item in ranked -%}
+  {%- if band.size >= 4 -%}{%- break -%}{%- endif -%}
+  {%- assign url_key = "|" | append: item.url | append: "|" -%}
+  {%- if used contains url_key -%}{%- continue -%}{%- endif -%}
+  {%- include chronicle-image.html item=item -%}
+  {%- if chron_img != "" -%}
+    {%- assign band = band | push: item -%}
+    {%- assign used = used | append: item.url | append: "|" -%}
+  {%- endif -%}
+{%- endfor -%}
+
+<article class="chronicle" data-chronicle>
+  <section class="chron-page chron-front" aria-label="Front page">
+    <header class="chron-masthead">
+      <div class="chron-masthead__ears">
+        <span>No. {{ edition_no }}</span>
+        <span>{{ date | date: "%A, %B %-d, %Y" }}</span>
+        <span>{{ ranked.size }} stories &middot; {{ sections.size }} sections</span>
+      </div>
+      <h1 class="chron-masthead__title">{{ paper_name }}</h1>
+      <p class="chron-masthead__tagline">{{ site.tagline }}</p>
+    </header>
+
+    <nav class="chron-index" aria-label="Sections">
+      <span class="chron-index__label">Inside</span>
+      {%- for s in sections %}
+        <a href="#chron-{{ s | slugify }}">{{ s }} <span>p.&nbsp;{{ forloop.index | plus: 1 }}</span></a>
+      {%- endfor %}
+    </nav>
+
+    <div class="chron-front__grid">
+      <div class="chron-front__lead">
+        {% include chronicle-story.html item=lead size="lead" words=110 eager=true %}
+        {%- if band.size > 0 %}
+        <div class="chron-front__band">
+          {%- for item in band %}
+            {% include chronicle-story.html item=item size="minor" words=28 eager=true %}
+          {%- endfor %}
+        </div>
+        {%- endif %}
+      </div>
+      <div class="chron-front__rest">
+        {%- for item in front %}
+          {% include chronicle-story.html item=item size="major" words=40 eager=true %}
+        {%- endfor %}
+      </div>
+    </div>
+  </section>
+
+  {%- for s in sections %}
+  {%- assign page_no = forloop.index | plus: 1 -%}
+  {%- assign s_all = ranked | where: "category", s -%}
+  {%- assign s_items = "" | split: "" -%}
+  {%- for item in s_all -%}
+    {%- assign url_key = "|" | append: item.url | append: "|" -%}
+    {%- unless used contains url_key -%}{%- assign s_items = s_items | push: item -%}{%- endunless -%}
+  {%- endfor -%}
+  {%- assign s_lead = nil -%}
+  {%- for item in s_items limit: 6 -%}
+    {%- include chronicle-image.html item=item -%}
+    {%- if chron_img != "" -%}{%- assign s_lead = item -%}{%- break -%}{%- endif -%}
+  {%- endfor -%}
+  {%- if s_lead == nil -%}{%- assign s_lead = s_items.first -%}{%- endif -%}
+  <section class="chron-page chron-section" id="chron-{{ s | slugify }}" aria-label="{{ s }}">
+    <header class="chron-folio">
+      <span>{{ paper_name }}</span>
+      <h2>{{ s }}</h2>
+      <span>{{ date | date: "%b %-d, %Y" }} &middot; Page {{ page_no }}</span>
+    </header>
+    {%- if s_items.size == 0 %}
+      <p class="chron-section__empty">The {{ s }} story of the day is on the front page.</p>
+    {%- else %}
+    <div class="chron-section__grid">
+      <div class="chron-section__lead">
+        {% include chronicle-story.html item=s_lead size="lead" words=80 %}
+      </div>
+      <div class="chron-section__columns">
+        {%- assign shown = 0 -%}
+        {%- for item in s_items -%}
+          {%- if item.url == s_lead.url -%}{%- continue -%}{%- endif -%}
+          {%- if shown >= 6 -%}{%- break -%}{%- endif -%}
+          {% include chronicle-story.html item=item size="minor" words=35 %}
+          {%- assign shown = shown | plus: 1 -%}
+        {%- endfor %}
+      </div>
+    </div>
+    {%- assign brief_skip = shown | plus: 1 -%}
+    {%- if s_items.size > brief_skip %}
+    <aside class="chron-briefs" aria-label="{{ s }} in brief">
+      <h3>In brief</h3>
+      <ul>
+        {%- assign seen = 0 -%}
+        {%- for item in s_items -%}
+          {%- if item.url == s_lead.url -%}{%- continue -%}{%- endif -%}
+          {%- assign seen = seen | plus: 1 -%}
+          {%- if seen <= shown -%}{%- continue -%}{%- endif %}
+        <li><a href="{{ item.url | escape }}" target="_blank" rel="noopener noreferrer">{{ item.title | strip_html }}</a> <span>{{ item.source | escape }}</span></li>
+        {%- endfor %}
+      </ul>
+    </aside>
+    {%- endif %}
+    {%- endif %}
+  </section>
+  {%- endfor %}
+
+  <footer class="chron-colophon">
+    <p>{{ paper_name }}, edition No. {{ edition_no }}, {{ date }}. Compiled automatically from {{ ranked | map: "source" | uniq | size }} public feeds; every headline links to its original source. Pictures belong to their publishers.</p>
+    <p>{{ site.url | remove: "https://" }}/chronicles/{{ date }}/</p>
+  </footer>
+</article>

@@ -30,6 +30,7 @@ permalink: /news/
       <span>Date</span>
       <input type="date" value="{{ latest_date }}" min="{{ first_date }}" max="{{ latest_date }}" data-news-date>
     </label>
+    <a class="news-controls__paper" href="{{ '/chronicles/' | append: latest_date | append: '/' | relative_url }}" data-news-paper-link data-news-paper-base="{{ '/chronicles/' | relative_url }}">Read as {{ site.chronicles_paper.name }} &rarr;</a>
   </section>
 
   <script type="application/json" data-news-available-dates>{{ available_dates | jsonify }}</script>

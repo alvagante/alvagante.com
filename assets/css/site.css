@@ -864,6 +864,8 @@ select:disabled { opacity: 0.55; cursor: not-allowed; }
   padding-block: var(--space-sm);
   margin-bottom: var(--space-md);
 }
+.news-controls:has(.news-controls__paper) { grid-template-columns: minmax(180px, 240px) auto; align-items: end; justify-content: start; column-gap: var(--space-lg); }
+.news-controls__paper { font-family: var(--font-outlier); font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.04em; padding-block: var(--space-xs); }
 
 .news-controls__categories {
   display: flex;

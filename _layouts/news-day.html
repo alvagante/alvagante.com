@@ -6,7 +6,7 @@ layout: default
   <div>
     <p class="eyebrow">Daily digest</p>
     <h1>{{ page.digest_date }}</h1>
-    <p class="lede"><a href="{{ '/news/' | relative_url }}">&larr; All digests</a></p>
+    <p class="lede"><a href="{{ '/news/' | relative_url }}">&larr; All digests</a> &middot; <a href="{{ '/chronicles/' | append: page.digest_date | append: '/' | relative_url }}">Read as {{ site.chronicles_paper.name }} &rarr;</a></p>
   </div>
 </section>
 

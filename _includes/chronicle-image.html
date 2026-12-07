@@ -1,0 +1,16 @@
+{%- comment -%}
+  Sets `chron_img` to the item's original picture URL, or "" when the item only
+  carries the source favicon (older digests stored it in `image` as a fallback)
+  or a non-image enclosure (podcast audio, video).
+{%- endcomment -%}
+{%- assign chron_img = "" -%}
+{%- assign _ci = include.item.image | default: "" | strip -%}
+{%- if _ci != "" and _ci != include.item.source_favicon -%}
+  {%- assign _cl = _ci | downcase -%}
+  {%- assign _cs = _cl | slice: 0, 4 -%}
+  {%- if _cs == "http" -%}
+    {%- unless _cl contains "google.com/s2/favicons" or _cl contains "favicon" or _cl contains ".ico" or _cl contains ".mp3" or _cl contains ".m4a" or _cl contains ".mp4" or _cl contains ".ogg" or _cl contains ".wav" or _cl contains "podtrac" or _cl contains "/podcast" -%}
+      {%- assign chron_img = _ci -%}
+    {%- endunless -%}
+  {%- endif -%}
+{%- endif -%}

@@ -61,6 +61,17 @@ defaults:
       type: news_days
     values:
       layout: news-day
+  - scope:
+      path: ""
+      type: chronicles
+    values:
+      layout: chronicle
+      title: Alvagante Chronicles
+      description: The daily digest laid out as a newspaper, front page plus one page per topic, printable as PDF.
+      body_class: chronicle-page
+      robots: "noindex,follow"
+      extra_css: [/assets/css/chronicles.css]
+      extra_js: [/assets/js/chronicles.js]
 
 # Collections for AI engineering section
 collections:
@@ -85,3 +96,14 @@ collections:
   news_days:
     output: true
     permalink: /news/:path/
+  # Newspaper rendering of each digest ("Alvagante Chronicles"): one thin stub
+  # per date, same shape as _news_days, written by build_daily_digest.
+  chronicles:
+    output: true
+    permalink: /chronicles/:path/
+
+# Section order for the newspaper's inner pages; any other digest category is
+# appended after these.
+chronicles_paper:
+  name: Alvagante Chronicles
+  sections: [AI, Security, IT, Technology, Science, Geopolitics, Economy, Gaming]

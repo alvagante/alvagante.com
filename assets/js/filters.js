@@ -142,7 +142,17 @@
     }
   };
 
-  dateInput.addEventListener("change", () => loadDate(dateInput.value));
+  const paperLink = root.querySelector("[data-news-paper-link]");
+  const syncPaperLink = (date) => {
+    if (!paperLink) return;
+    paperLink.hidden = !availableDates.includes(date);
+    paperLink.href = `${paperLink.dataset.newsPaperBase || "/chronicles/"}${date}/`;
+  };
+
+  dateInput.addEventListener("change", () => {
+    syncPaperLink(dateInput.value);
+    loadDate(dateInput.value);
+  });
 })();
 
 (() => {

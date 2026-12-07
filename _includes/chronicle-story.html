@@ -1,0 +1,26 @@
+{%- comment -%}
+  One newspaper story. Params: item, size ("lead" | "major" | "minor"),
+  words (summary length), eager (true to load the picture immediately).
+{%- endcomment -%}
+{%- assign story = include.item -%}
+{%- include chronicle-image.html item=story -%}
+{%- assign story_summary = story.summary | default: "" | strip_html | normalize_whitespace -%}
+{%- assign story_words = include.words | default: 45 -%}
+{%- assign story_placeholder = "Latest item from " | append: story.source -%}
+{%- if story_summary contains story_placeholder -%}{%- assign story_summary = "" -%}{%- endif -%}
+<article class="chron-story chron-story--{{ include.size | default: 'minor' }}{% if chron_img != '' %} has-image{% endif %}">
+  {%- if chron_img != "" %}
+  <figure class="chron-story__figure">
+    <a href="{{ story.url | escape }}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+      <img src="{{ chron_img | escape }}" alt="" {% if include.eager %}loading="eager"{% else %}loading="lazy"{% endif %} decoding="async" referrerpolicy="no-referrer" data-chron-img>
+    </a>
+  </figure>
+  {%- endif %}
+  <p class="chron-story__kicker">{{ story.category | escape }}</p>
+  <h3 class="chron-story__headline"><a href="{{ story.url | escape }}" target="_blank" rel="noopener noreferrer">{{ story.title | strip_html }}</a></h3>
+  <p class="chron-story__byline">{{ story.source | escape }} &middot; <time datetime="{{ story.published_at }}">{{ story.published_at | date: "%b %-d, %H:%M" }} UTC</time></p>
+  {%- if story_summary != "" %}
+  <p class="chron-story__body">{{ story_summary | truncatewords: story_words }}</p>
+  {%- endif %}
+  <p class="chron-story__source"><a href="{{ story.url | escape }}" target="_blank" rel="noopener noreferrer">Read at {{ story.source | escape }} &rarr;</a></p>
+</article>

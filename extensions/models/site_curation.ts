@@ -64,6 +64,7 @@ const GlobalArgsSchema = z.object({
   newsSourcesPath: z.string().default("_data/sources"),
   generatedNewsDir: z.string().default("_data/generated/news"),
   newsDayPagesDir: z.string().default("_news_days"),
+  chroniclePagesDir: z.string().default("_chronicles"),
   rssPath: z.string().default("rss.xml"),
   siteUrl: z.string().url().default("https://alvagante.com"),
   openaiModel: z.string().default("gpt-5.4-mini"),
@@ -252,14 +253,48 @@ function firstLink(value: unknown): string {
   return "";
 }
 
+const NON_IMAGE_URL =
+  /\.(mp3|m4a|mp4|m4v|ogg|oga|wav|webm|mov|pdf)(\?|#|$)|podtrac|favicon|feedburner|feeds\.feedblitz|pixel\.wp\.com|stats\.wordpress\.com|s\.w\.org\/images\/core\/emoji|gravatar\.com|\/emoji\/|doubleclick|share[-_]?button/i;
+const IMAGE_URL = /\.(jpe?g|png|webp|gif|avif)(\?|#|$)/i;
+
+/**
+ * Original picture for a feed item, never the site icon and never a podcast or
+ * video enclosure. Checks media:content / media:thumbnail / media:group /
+ * enclosure (by declared type or medium, else by image file extension), then the
+ * first <img> in the item's HTML body.
+ */
 function imageFromItem(item: Record<string, unknown>): string | undefined {
-  const media = item["media:content"] ?? item.enclosure;
-  const candidates = asArray(
-    media as Record<string, unknown> | Record<string, unknown>[],
+  const group = item["media:group"] as Record<string, unknown> | undefined;
+  const candidates = [
+    ...asArray(item["media:content"] as Record<string, unknown>),
+    ...asArray(item["media:thumbnail"] as Record<string, unknown>),
+    ...asArray(group?.["media:content"] as Record<string, unknown>),
+    ...asArray(group?.["media:thumbnail"] as Record<string, unknown>),
+    ...asArray(item.enclosure as Record<string, unknown>),
+  ];
+  for (const candidate of candidates as unknown[]) {
+    if (!candidate || typeof candidate !== "object") continue;
+    const media = candidate as Record<string, unknown>;
+    const url = text(media.url ?? media.href).trim();
+    if (!/^https?:\/\//i.test(url) || NON_IMAGE_URL.test(url)) continue;
+    const type = text(media.type).toLowerCase();
+    const medium = text(media.medium).toLowerCase();
+    if (type.startsWith("image/") || medium === "image") return url;
+    if (!type && !medium && IMAGE_URL.test(url)) return url;
+  }
+  const html = text(
+    item["content:encoded"] ?? item.content ?? item.description ??
+      item.summary,
   );
-  for (const candidate of candidates) {
-    const url = text(candidate.url ?? candidate.href);
-    if (url) return url;
+  for (const tag of html.match(/<img\b[^>]*>/gi) ?? []) {
+    // Skip 1x1 tracking pixels and tiny inline icons.
+    const size = tag.match(/\b(?:width|height)\s*=\s*["']?(\d+)/gi) ?? [];
+    if (size.some((attr) => Number(attr.replace(/\D/g, "")) < 50)) continue;
+    const src = tag.match(/\bsrc\s*=\s*["']([^"']+)["']/i);
+    const inline = src ? decodeEntities(src[1]).trim() : "";
+    if (/^https?:\/\//i.test(inline) && !NON_IMAGE_URL.test(inline)) {
+      return inline;
+    }
   }
   return undefined;
 }
@@ -1201,6 +1236,18 @@ export const model = {
           await Deno.mkdir(newsDayPagesDir, { recursive: true });
           await Deno.writeTextFile(
             pathJoin(newsDayPagesDir, `${date}.html`),
+            `---\ndigest_date: "${date}"\n---\n`,
+          );
+
+          // Same thin stub for the newspaper rendering (/chronicles/<date>/,
+          // "Alvagante Chronicles"), laid out by _layouts/chronicle.html.
+          const chroniclePagesDir = pathJoin(
+            globals.repoDir,
+            globals.chroniclePagesDir,
+          );
+          await Deno.mkdir(chroniclePagesDir, { recursive: true });
+          await Deno.writeTextFile(
+            pathJoin(chroniclePagesDir, `${date}.html`),
             `---\ndigest_date: "${date}"\n---\n`,
           );
 
