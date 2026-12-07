@@ -12,7 +12,7 @@
   {%- if chron_img != "" %}
   <figure class="chron-story__figure">
     <a href="{{ story.url | escape }}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
-      <img src="{{ chron_img | escape }}" alt="" {% if include.eager %}loading="eager"{% else %}loading="lazy"{% endif %} decoding="async" referrerpolicy="no-referrer" data-chron-img>
+      <img src="{{ chron_img | escape }}" alt="" {% if include.eager %}loading="eager"{% else %}loading="lazy"{% endif %} decoding="async" data-chron-img>
     </a>
   </figure>
   {%- endif %}

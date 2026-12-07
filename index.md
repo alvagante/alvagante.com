@@ -96,8 +96,8 @@ extra_js: [/assets/js/chronicles.js]
 <div class="chronicle-toolbar" data-home-view-toolbar>
   <a class="home-paper" href="{{ '/news/' | relative_url }}" data-home-view-set="list">Switch to list view</a>
   <a class="home-list" href="{{ '/' | relative_url }}" data-home-view-set="paper">Switch to newspaper view</a>
-  <a class="home-paper" href="{{ '/chronicles/' | append: paper_date | append: '/' | relative_url }}">Edition of {{ paper_date }}</a>
-  <button type="button" class="chronicle-toolbar__pdf home-paper" data-chronicle-pdf data-chronicle-filename="alvagante-chronicles-{{ paper_date }}" title="Opens the print dialog: choose &ldquo;Save as PDF&rdquo; as destination">Download PDF</button>
+  <a class="home-paper" href="{{ '/extravagante/' | append: paper_date | append: '/' | relative_url }}">Edition of {{ paper_date }}</a>
+  <button type="button" class="chronicle-toolbar__pdf home-paper" data-chronicle-pdf data-chronicle-filename="extravagante-{{ paper_date }}" title="Opens the print dialog: choose &ldquo;Save as PDF&rdquo; as destination">Download PDF</button>
 </div>
 <div class="home-paper">
 {% include chronicle.html date=paper_date edition_no=paper_no %}
@@ -193,6 +193,7 @@ extra_js: [/assets/js/chronicles.js]
     {% endif %}
   </div>
 </section>
+{% if latest %}<div class="container">{% include news-notice.html %}</div>{% endif %}
 </div>
 
 {% assign total_links = 0 %}

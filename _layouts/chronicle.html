@@ -2,7 +2,7 @@
 layout: default
 ---
 {%- comment -%}
-  "Alvagante Chronicles": one edition of the newspaper, with its toolbar. The
+  "Extravagante": one edition of the newspaper, with its toolbar. The
   paper itself is _includes/chronicle.html.
 {%- endcomment -%}
 {%- assign date = page.digest_date -%}
@@ -26,7 +26,7 @@ layout: default
     {%- if prev_ed %}<a href="{{ prev_ed.url | relative_url }}" rel="prev">&lsaquo; {{ prev_ed.digest_date }}</a>{% endif -%}
     {%- if next_ed %}<a href="{{ next_ed.url | relative_url }}" rel="next">{{ next_ed.digest_date }} &rsaquo;</a>{% endif -%}
   </span>
-  <button type="button" class="chronicle-toolbar__pdf" data-chronicle-pdf data-chronicle-filename="alvagante-chronicles-{{ date }}" title="Opens the print dialog: choose &ldquo;Save as PDF&rdquo; as destination">Download PDF</button>
+  <button type="button" class="chronicle-toolbar__pdf" data-chronicle-pdf data-chronicle-filename="extravagante-{{ date }}" title="Opens the print dialog: choose &ldquo;Save as PDF&rdquo; as destination">Download PDF</button>
 </div>
 
 {%- if digest == nil %}

@@ -1,13 +1,13 @@
 {%- comment -%}
   The newspaper itself, shared by _layouts/chronicle.html and the home page.
   Params: date (digest key, "YYYY-MM-DD"), edition_no.
-  Front page: lead story (best-ranked item with an original picture) plus the
+  Front page: lead story (pictured, by section priority then rank) plus the
   top story of every other section. Inner pages: one per section, front-page
   stories not repeated. Print stylesheet turns it into a paged PDF.
   Deliberately does NOT use the data-news-* markers of _includes/news-day.html.
 {%- endcomment -%}
 {%- assign paper = site.chronicles_paper -%}
-{%- assign paper_name = paper.name | default: "Alvagante Chronicles" -%}
+{%- assign paper_name = paper.name | default: "Extravagante" -%}
 {%- assign date = include.date -%}
 {%- assign edition_no = include.edition_no -%}
 {%- assign digest = site.data.generated.news[date] -%}
@@ -19,21 +19,33 @@
 {%- for s in paper.sections -%}{%- if present contains s -%}{%- assign sections = sections | push: s -%}{%- endif -%}{%- endfor -%}
 {%- for s in present -%}{%- unless sections contains s -%}{%- assign sections = sections | push: s -%}{%- endunless -%}{%- endfor -%}
 
-{%- comment -%}
-  Lead: best-ranked story among the top 40 with a real picture and a summary
-  worth reading; falls back to any pictured story, then to the top story.
-{%- endcomment -%}
-{%- assign lead = nil -%}
-{%- assign lead_fallback = nil -%}
-{%- for item in ranked limit: 40 -%}
+{%- comment -%} Pictured stories, by section priority (chronicles_paper.lead_tiers), then rank. {%- endcomment -%}
+{%- assign all_pictured = "" | split: "" -%}
+{%- for item in ranked -%}
   {%- include chronicle-image.html item=item -%}
-  {%- if chron_img != "" -%}
-    {%- assign lead_text = item.summary | default: "" | strip_html | normalize_whitespace -%}
-    {%- if lead_text.size >= 160 -%}{%- assign lead = item -%}{%- break -%}{%- endif -%}
-    {%- if lead_fallback == nil -%}{%- assign lead_fallback = item -%}{%- endif -%}
-  {%- endif -%}
+  {%- if chron_img != "" -%}{%- assign all_pictured = all_pictured | push: item -%}{%- endif -%}
 {%- endfor -%}
-{%- if lead == nil -%}{%- assign lead = lead_fallback | default: ranked.first -%}{%- endif -%}
+{%- assign pictured = "" | split: "" -%}
+{%- assign tiered = "" | split: "" -%}
+{%- for tier in paper.lead_tiers -%}
+  {%- assign tiered = tiered | concat: tier -%}
+  {%- for item in all_pictured -%}
+    {%- if tier contains item.category -%}{%- assign pictured = pictured | push: item -%}{%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}
+{%- for item in all_pictured -%}
+  {%- unless tiered contains item.category -%}{%- assign pictured = pictured | push: item -%}{%- endunless -%}
+{%- endfor -%}
+
+{%- comment -%}
+  Lead: first of those with a summary worth reading; falls back to the first
+  pictured story, then to the top story.
+{%- endcomment -%}
+{%- assign lead = pictured.first | default: ranked.first -%}
+{%- for item in pictured -%}
+  {%- assign lead_text = item.summary | default: "" | strip_html | normalize_whitespace -%}
+  {%- if lead_text.size >= 160 -%}{%- assign lead = item -%}{%- break -%}{%- endif -%}
+{%- endfor -%}
 {%- assign used = "|" | append: lead.url | append: "|" -%}
 
 {%- comment -%} Front page: top story of every other section, in rank order. {%- endcomment -%}
@@ -48,17 +60,17 @@
   {%- endunless -%}
 {%- endfor -%}
 
-{%- comment -%} Under the lead: next four best-ranked pictured stories, any section. {%- endcomment -%}
+{%- comment -%} Under the lead: up to four more pictured stories, one per section. {%- endcomment -%}
 {%- assign band = "" | split: "" -%}
-{%- for item in ranked -%}
+{%- assign band_cats = "|" | append: lead.category | append: "|" -%}
+{%- for item in pictured -%}
   {%- if band.size >= 4 -%}{%- break -%}{%- endif -%}
   {%- assign url_key = "|" | append: item.url | append: "|" -%}
-  {%- if used contains url_key -%}{%- continue -%}{%- endif -%}
-  {%- include chronicle-image.html item=item -%}
-  {%- if chron_img != "" -%}
-    {%- assign band = band | push: item -%}
-    {%- assign used = used | append: item.url | append: "|" -%}
-  {%- endif -%}
+  {%- assign cat_key = "|" | append: item.category | append: "|" -%}
+  {%- if used contains url_key or band_cats contains cat_key -%}{%- continue -%}{%- endif -%}
+  {%- assign band = band | push: item -%}
+  {%- assign band_cats = band_cats | append: item.category | append: "|" -%}
+  {%- assign used = used | append: url_key -%}
 {%- endfor -%}
 
 <article class="chronicle" data-chronicle>
@@ -156,7 +168,8 @@
   {%- endfor %}
 
   <footer class="chron-colophon">
-    <p>{{ paper_name }}, edition No. {{ edition_no }}, {{ date }}. Compiled automatically from {{ ranked | map: "source" | uniq | size }} public feeds; every headline links to its original source. Pictures belong to their publishers.</p>
-    <p>{{ site.url | remove: "https://" }}/chronicles/{{ date }}/</p>
+    <p>{{ paper_name }}, edition No. {{ edition_no }}, {{ date }}. Compiled from {{ ranked | map: "source" | uniq | size }} public feeds; every headline links to its original source.</p>
+    {% include news-notice.html %}
+    <p>{{ site.url | remove: "https://" }}/extravagante/{{ date }}/</p>
   </footer>
 </article>

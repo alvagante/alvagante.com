@@ -66,7 +66,7 @@ defaults:
       type: chronicles
     values:
       layout: chronicle
-      title: Alvagante Chronicles
+      title: Extravagante
       description: The daily digest laid out as a newspaper, front page plus one page per topic, printable as PDF.
       body_class: chronicle-page
       robots: "noindex,follow"
@@ -96,14 +96,20 @@ collections:
   news_days:
     output: true
     permalink: /news/:path/
-  # Newspaper rendering of each digest ("Alvagante Chronicles"): one thin stub
+  # Newspaper rendering of each digest ("Extravagante"): one thin stub
   # per date, same shape as _news_days, written by build_daily_digest.
   chronicles:
     output: true
-    permalink: /chronicles/:path/
+    permalink: /extravagante/:path/
 
 # Section order for the newspaper's inner pages; any other digest category is
 # appended after these.
 chronicles_paper:
-  name: Alvagante Chronicles
+  name: Extravagante
+  # Lead story and the pictured band under it: first tier first, best-ranked
+  # story within a tier. Sections in no tier come last.
+  lead_tiers:
+    - [AI, Security, Geopolitics]
+    - [Technology, IT, Science, Economy]
+    - [Gaming]
   sections: [AI, Security, IT, Technology, Science, Geopolitics, Economy, Gaming]

@@ -18,7 +18,7 @@
   }
 })();
 
-// Alvagante Chronicles: picture fallbacks and "Download PDF" (print to PDF).
+// Extravagante: picture fallbacks and "Download PDF" (print to PDF).
 (() => {
   const paper = document.querySelector("[data-chronicle]");
   if (!paper) return;

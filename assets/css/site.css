@@ -865,6 +865,8 @@ select:disabled { opacity: 0.55; cursor: not-allowed; }
   margin-bottom: var(--space-md);
 }
 .news-controls:has(.news-controls__paper) { grid-template-columns: minmax(180px, 240px) auto; align-items: end; justify-content: start; column-gap: var(--space-lg); }
+.news-notice { display: grid; gap: var(--space-2xs); margin-block: var(--space-md); color: var(--color-muted); font-size: var(--text-xs); line-height: 1.45; text-align: left; }
+.news-notice p { max-width: none; }
 .news-controls__paper { font-family: var(--font-outlier); font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.04em; padding-block: var(--space-xs); }
 
 .news-controls__categories {

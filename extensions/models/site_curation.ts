@@ -253,6 +253,18 @@ function firstLink(value: unknown): string {
   return "";
 }
 
+/**
+ * Published summaries stay short extracts: some feeds carry whole articles, and
+ * republishing those is a copyright problem. Do not raise this casually.
+ */
+const MAX_SUMMARY_WORDS = 50;
+
+function capSummary(summary: string): string {
+  const words = summary.split(/\s+/).filter(Boolean);
+  if (words.length <= MAX_SUMMARY_WORDS) return summary;
+  return words.slice(0, MAX_SUMMARY_WORDS).join(" ") + "…";
+}
+
 const NON_IMAGE_URL =
   /\.(mp3|m4a|mp4|m4v|ogg|oga|wav|webm|mov|pdf)(\?|#|$)|podtrac|favicon|feedburner|feeds\.feedblitz|pixel\.wp\.com|stats\.wordpress\.com|s\.w\.org\/images\/core\/emoji|gravatar\.com|\/emoji\/|doubleclick|share[-_]?button/i;
 const IMAGE_URL = /\.(jpe?g|png|webp|gif|avif)(\?|#|$)/i;
@@ -272,6 +284,9 @@ function imageFromItem(item: Record<string, unknown>): string | undefined {
     ...asArray(group?.["media:thumbnail"] as Record<string, unknown>),
     ...asArray(item.enclosure as Record<string, unknown>),
   ];
+  // Feeds often list several sizes of one picture, smallest first: keep the
+  // widest declared one (first wins when no width is given).
+  let best: { url: string; width: number } | undefined;
   for (const candidate of candidates as unknown[]) {
     if (!candidate || typeof candidate !== "object") continue;
     const media = candidate as Record<string, unknown>;
@@ -279,9 +294,13 @@ function imageFromItem(item: Record<string, unknown>): string | undefined {
     if (!/^https?:\/\//i.test(url) || NON_IMAGE_URL.test(url)) continue;
     const type = text(media.type).toLowerCase();
     const medium = text(media.medium).toLowerCase();
-    if (type.startsWith("image/") || medium === "image") return url;
-    if (!type && !medium && IMAGE_URL.test(url)) return url;
+    const isImage = type.startsWith("image/") || medium === "image" ||
+      (!type && !medium && IMAGE_URL.test(url));
+    if (!isImage) continue;
+    const width = Number(text(media.width)) || 0;
+    if (!best || width > best.width) best = { url, width };
   }
+  if (best) return best.url;
   const html = text(
     item["content:encoded"] ?? item.content ?? item.description ??
       item.summary,
@@ -371,7 +390,7 @@ async function callOpenAI(
           role: "system",
           content:
             "Rank and summarize news items for a concise technical daily digest. " +
-            "Write each summary at full length: keep every detail the feed provides, do not cut it short, do not end mid-sentence. " +
+            `Write each summary in your own words, in complete sentences, at most ${MAX_SUMMARY_WORDS} words. ` +
             "Return JSON only.",
         },
         {
@@ -458,7 +477,7 @@ async function callOllama(
           role: "system",
           content:
             "Rank and summarize news items for a concise technical daily digest. " +
-            "Write each summary at full length: keep every detail the feed provides, do not cut it short, do not end mid-sentence. " +
+            `Write each summary in your own words, in complete sentences, at most ${MAX_SUMMARY_WORDS} words. ` +
             "Return a JSON object with a single key 'items' containing an array of news items. " +
             "Each item must have: title, url, source, image (string or null), summary, category, tags (array), relevance (0-1), published_at.",
         },
@@ -1215,7 +1234,7 @@ export const model = {
           items: sortItems(
             withSourceMetadata,
             args.maxItems ?? globals.maxDigestItems,
-          ),
+          ).map((item) => ({ ...item, summary: capSummary(item.summary) })),
         });
 
         if (args.writeFile) {
@@ -1239,8 +1258,8 @@ export const model = {
             `---\ndigest_date: "${date}"\n---\n`,
           );
 
-          // Same thin stub for the newspaper rendering (/chronicles/<date>/,
-          // "Alvagante Chronicles"), laid out by _layouts/chronicle.html.
+          // Same thin stub for the newspaper rendering (/extravagante/<date>/,
+          // "Extravagante"), laid out by _layouts/chronicle.html.
           const chroniclePagesDir = pathJoin(
             globals.repoDir,
             globals.chroniclePagesDir,

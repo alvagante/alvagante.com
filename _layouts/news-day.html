@@ -6,12 +6,13 @@ layout: default
   <div>
     <p class="eyebrow">Daily digest</p>
     <h1>{{ page.digest_date }}</h1>
-    <p class="lede"><a href="{{ '/news/' | relative_url }}">&larr; All digests</a> &middot; <a href="{{ '/chronicles/' | append: page.digest_date | append: '/' | relative_url }}">Read as {{ site.chronicles_paper.name }} &rarr;</a></p>
+    <p class="lede"><a href="{{ '/news/' | relative_url }}">&larr; All digests</a> &middot; <a href="{{ '/extravagante/' | append: page.digest_date | append: '/' | relative_url }}">Read as {{ site.chronicles_paper.name }} &rarr;</a></p>
   </div>
 </section>
 
 {% if digest %}
   {% include news-day.html date=page.digest_date generated_at=digest.generated_at items=digest.items %}
+  {% include news-notice.html %}
 {% else %}
   <p class="empty">No digest found for {{ page.digest_date }}.</p>
 {% endif %}

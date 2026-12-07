@@ -146,7 +146,7 @@
   const syncPaperLink = (date) => {
     if (!paperLink) return;
     paperLink.hidden = !availableDates.includes(date);
-    paperLink.href = `${paperLink.dataset.newsPaperBase || "/chronicles/"}${date}/`;
+    paperLink.href = `${paperLink.dataset.newsPaperBase || "/extravagante/"}${date}/`;
   };
 
   dateInput.addEventListener("change", () => {
