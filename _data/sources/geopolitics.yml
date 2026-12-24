@@ -169,3 +169,27 @@
   favicon: https://www.google.com/s2/favicons?sz=64&domain=breakingdefense.com
   enabled: true
   importance_bias: 0.95
+- name: Global Voices
+  url: https://globalvoices.org/feed/
+  topic: Geopolitics
+  category: Geopolitics
+  section: International news
+  tags: [geopolitics, world, civil-society]
+  favicon: https://www.google.com/s2/favicons?sz=64&domain=globalvoices.org
+  enabled: true
+  importance_bias: 1.0
+  images: false
+  license: CC BY 3.0
+  license_url: https://creativecommons.org/licenses/by/3.0/
+- name: Agência Brasil
+  url: https://agenciabrasil.ebc.com.br/en/rss/ultimasnoticias/feed.xml
+  topic: Geopolitics
+  category: Geopolitics
+  section: International news
+  tags: [geopolitics, brazil, latin-america]
+  favicon: https://www.google.com/s2/favicons?sz=64&domain=agenciabrasil.ebc.com.br
+  enabled: true
+  importance_bias: 0.95
+  images: false
+  license: Free reproduction with credit
+  license_url: https://agenciabrasil.ebc.com.br/en/sobre

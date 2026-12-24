@@ -214,3 +214,36 @@
   favicon: https://www.google.com/s2/favicons?sz=64&domain=lilianweng.github.io
   enabled: true
   importance_bias: 1.0
+- name: Open Future
+  url: https://openfuture.eu/feed/
+  topic: AI
+  category: AI
+  section: Analysis
+  tags: [ai, policy, open-source, europe]
+  favicon: https://www.google.com/s2/favicons?sz=64&domain=openfuture.eu
+  enabled: true
+  importance_bias: 1.0
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+- name: Montreal AI Ethics Institute
+  url: https://montrealethics.ai/feed/
+  topic: AI
+  category: AI
+  section: Analysis
+  tags: [ai, ethics, policy]
+  favicon: https://www.google.com/s2/favicons?sz=64&domain=montrealethics.ai
+  enabled: true
+  importance_bias: 0.95
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+- name: EleutherAI Blog
+  url: https://blog.eleuther.ai/index.xml
+  topic: AI
+  category: AI
+  section: Academic research
+  tags: [ai, research, open-source, llm]
+  favicon: https://www.google.com/s2/favicons?sz=64&domain=eleuther.ai
+  enabled: true
+  importance_bias: 1.0
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/

@@ -142,3 +142,26 @@
   favicon: https://www.google.com/s2/favicons?sz=64&domain=oecd.org
   enabled: false
   importance_bias: 1.0
+- name: "Global Voices: Economics"
+  url: https://globalvoices.org/-/topics/economics-business/feed/
+  topic: Economy
+  category: Economy
+  section: Development economics
+  tags: [economy, development, world]
+  favicon: https://www.google.com/s2/favicons?sz=64&domain=globalvoices.org
+  enabled: true
+  importance_bias: 1.05
+  images: false
+  license: CC BY 3.0
+  license_url: https://creativecommons.org/licenses/by/3.0/
+- name: Economics from the Top Down
+  url: https://economicsfromthetopdown.com/feed/
+  topic: Economy
+  category: Economy
+  section: Economic commentary
+  tags: [economy, analysis, inequality]
+  favicon: https://www.google.com/s2/favicons?sz=64&domain=economicsfromthetopdown.com
+  enabled: true
+  importance_bias: 1.0
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/

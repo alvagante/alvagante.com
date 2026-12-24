@@ -37,6 +37,8 @@ const SourceSchema = z.object({
   enabled: z.boolean().default(true),
   importance_bias: z.number().default(1),
   favicon: z.string().nullish(),
+  /** False when the publisher's terms cover its text but not its pictures. */
+  images: z.boolean().default(true),
 });
 
 const NewsItemSchema = z.object({
@@ -359,7 +361,8 @@ function parseFeed(xml: string, source: Source, limit: number): NewsItem[] {
       url,
       source: source.name,
       source_favicon: source.favicon ?? null,
-      image: imageFromItem(item) ?? source.favicon ?? null,
+      image: (source.images ? imageFromItem(item) : undefined) ??
+        source.favicon ?? null,
       summary,
       category: source.category,
       tags: source.tags,

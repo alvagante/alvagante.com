@@ -178,3 +178,48 @@
   favicon: https://www.google.com/s2/favicons?sz=64&domain=digitalocean.com
   enabled: true
   importance_bias: 0.8
+- name: It's FOSS News
+  url: https://itsfoss.com/news/rss/
+  topic: IT
+  category: IT
+  section: Open source
+  tags: [it, linux, open-source]
+  favicon: https://www.google.com/s2/favicons?sz=64&domain=itsfoss.com
+  enabled: true
+  importance_bias: 0.95
+  license: CC BY-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-sa/4.0/
+- name: Open Source Initiative
+  url: https://opensource.org/feed
+  topic: IT
+  category: IT
+  section: Open source
+  tags: [it, open-source, licensing]
+  favicon: https://www.google.com/s2/favicons?sz=64&domain=opensource.org
+  enabled: true
+  importance_bias: 0.95
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+- name: The Document Foundation
+  url: https://blog.documentfoundation.org/feed/
+  topic: IT
+  category: IT
+  section: Open source
+  tags: [it, open-source, libreoffice]
+  favicon: https://www.google.com/s2/favicons?sz=64&domain=documentfoundation.org
+  enabled: true
+  importance_bias: 0.9
+  license: CC BY-SA 3.0
+  license_url: https://creativecommons.org/licenses/by-sa/3.0/
+- name: FSFE News
+  url: https://fsfe.org/news/news.en.rss
+  topic: IT
+  category: IT
+  section: Open source
+  tags: [it, free-software, policy, europe]
+  favicon: https://www.google.com/s2/favicons?sz=64&domain=fsfe.org
+  enabled: true
+  importance_bias: 0.95
+  images: false
+  license: CC BY-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-sa/4.0/

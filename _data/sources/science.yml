@@ -133,3 +133,50 @@
   favicon: https://www.google.com/s2/favicons?sz=64&domain=plos.org
   enabled: true
   importance_bias: 0.85
+- name: Universe Today
+  url: https://www.universetoday.com/rss.xml
+  topic: Science
+  category: Science
+  section: Space science
+  tags: [science, space, astronomy]
+  favicon: https://www.google.com/s2/favicons?sz=64&domain=universetoday.com
+  enabled: true
+  importance_bias: 1.0
+  images: false
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+- name: ESO News
+  url: https://www.eso.org/public/news/feed/
+  topic: Science
+  category: Science
+  section: Space science
+  tags: [science, space, astronomy]
+  favicon: https://www.google.com/s2/favicons?sz=64&domain=eso.org
+  enabled: true
+  importance_bias: 1.0
+  images: false
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+- name: NOIRLab News
+  url: https://noirlab.edu/public/news/feed/
+  topic: Science
+  category: Science
+  section: Space science
+  tags: [science, space, astronomy]
+  favicon: https://www.google.com/s2/favicons?sz=64&domain=noirlab.edu
+  enabled: true
+  importance_bias: 0.95
+  images: false
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+- name: eLife Magazine
+  url: https://elifesciences.org/rss/magazine.xml
+  topic: Science
+  category: Science
+  section: Open access journals
+  tags: [science, biology, research]
+  favicon: https://www.google.com/s2/favicons?sz=64&domain=elifesciences.org
+  enabled: true
+  importance_bias: 0.95
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/

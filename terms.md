@@ -20,6 +20,14 @@ permalink: /terms/
   <h2>External Services and Links</h2>
   <p>External links open third-party websites. Those websites are governed by their own terms, privacy policies, cookie policies, and security practices.</p>
 
+  <h2 id="open-licences">Openly Licensed Sources</h2>
+  <p>Excerpts from these sources are shortened, and may be rewritten by AI, under the licence or reuse terms linked next to each one. The excerpts stay under those terms.</p>
+  <ul>
+    {% for source_file in site.data.sources %}{% for source in source_file[1] %}{% if source.enabled and source.license %}
+    <li>{{ source.name | escape }}: <a href="{{ source.license_url | escape }}">{{ source.license | escape }}</a></li>
+    {% endif %}{% endfor %}{% endfor %}
+  </ul>
+
   <h2>No Warranty</h2>
   <p>The site is provided on an "as is" and "as available" basis. {{ site.company.name }} does not guarantee uninterrupted availability, accuracy, completeness, or suitability for a specific purpose.</p>
 
@@ -29,5 +37,5 @@ permalink: /terms/
   <h2>Changes</h2>
   <p>These terms may be updated when the site or its operating model changes.</p>
 
-  <p class="meta">Last updated: 2026-05-24</p>
+  <p class="meta">Last updated: 2026-12-24</p>
 </section>

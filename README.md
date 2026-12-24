@@ -38,6 +38,6 @@ The `site-curation` model runs without an OpenAI key by using feed excerpts. To 
 ## Data files
 
 - `_data/links/<topic>/<category>.yml` files contain curated directory entries grouped by topic and category.
-- `_data/sources/<category>.yml` contains enabled RSS/Atom sources by news category.
+- `_data/sources/<category>.yml` contains enabled RSS/Atom sources by news category. Optional keys: `license` and `license_url` (credited on `/terms/`), and `images: false` when the publisher's terms do not cover its pictures.
 - `_data/generated/news/YYYY-MM-DD.yml` contains generated daily digest data.
 - `_news_days/YYYY-MM-DD.html` is a thin per-date stub (a Jekyll collection doc) that gives that digest date its own page at `/news/YYYY-MM-DD/`, fetched on demand by the date picker on `/news/`.

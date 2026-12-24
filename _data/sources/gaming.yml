@@ -142,3 +142,26 @@
   favicon: https://www.google.com/s2/favicons?sz=64&domain=boardgamegeek.com
   enabled: false
   importance_bias: 0.85
+- name: Godot Engine
+  url: https://godotengine.org/rss.xml
+  topic: Gaming
+  category: Gaming
+  section: Game development
+  tags: [gaming, gamedev, open-source]
+  favicon: https://www.google.com/s2/favicons?sz=64&domain=godotengine.org
+  enabled: true
+  importance_bias: 0.95
+  license: MIT
+  license_url: https://github.com/godotengine/godot-website/blob/master/LICENSE.txt
+- name: Luanti Blog
+  url: https://blog.luanti.org/feed.rss
+  topic: Gaming
+  category: Gaming
+  section: Video games
+  tags: [gaming, open-source, voxel]
+  favicon: https://www.google.com/s2/favicons?sz=64&domain=luanti.org
+  enabled: true
+  importance_bias: 0.9
+  images: false
+  license: MIT
+  license_url: https://blog.luanti.org/

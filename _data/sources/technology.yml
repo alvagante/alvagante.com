@@ -142,3 +142,49 @@
   favicon: https://www.google.com/s2/favicons?sz=64&domain=ben-evans.com
   enabled: true
   importance_bias: 1.0
+- name: EFF Updates
+  url: https://www.eff.org/rss/updates.xml
+  topic: Technology
+  category: Technology
+  section: Digital rights
+  tags: [technology, digital-rights, privacy]
+  favicon: https://www.google.com/s2/favicons?sz=64&domain=eff.org
+  enabled: true
+  importance_bias: 1.0
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+- name: EDRi
+  url: https://edri.org/feed/
+  topic: Technology
+  category: Technology
+  section: Digital rights
+  tags: [technology, digital-rights, policy, europe]
+  favicon: https://www.google.com/s2/favicons?sz=64&domain=edri.org
+  enabled: true
+  importance_bias: 0.95
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+- name: Global Voices Advox
+  url: https://advox.globalvoices.org/feed/
+  topic: Technology
+  category: Technology
+  section: Digital rights
+  tags: [technology, digital-rights, censorship]
+  favicon: https://www.google.com/s2/favicons?sz=64&domain=globalvoices.org
+  enabled: true
+  importance_bias: 1.0
+  images: false
+  license: CC BY 3.0
+  license_url: https://creativecommons.org/licenses/by/3.0/
+- name: Wikimedia Diff
+  url: https://diff.wikimedia.org/feed/
+  topic: Technology
+  category: Technology
+  section: Global tech
+  tags: [technology, open-knowledge, wikimedia]
+  favicon: https://www.google.com/s2/favicons?sz=64&domain=wikimedia.org
+  enabled: true
+  importance_bias: 0.85
+  images: false
+  license: CC BY-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-sa/4.0/

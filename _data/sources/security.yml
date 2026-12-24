@@ -160,3 +160,48 @@
   favicon: https://www.google.com/s2/favicons?sz=64&domain=embracethered.com
   enabled: true
   importance_bias: 0.95
+- name: Tor Project Blog
+  url: https://blog.torproject.org/feed.xml
+  topic: Security
+  category: Security
+  section: News & analysis
+  tags: [security, privacy, tor]
+  favicon: https://www.google.com/s2/favicons?sz=64&domain=torproject.org
+  enabled: true
+  importance_bias: 0.95
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+- name: NCSC UK
+  url: https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml
+  topic: Security
+  category: Security
+  section: Government advisories
+  tags: [security, advisories, uk]
+  favicon: https://www.google.com/s2/favicons?sz=64&domain=ncsc.gov.uk
+  enabled: true
+  importance_bias: 1.05
+  images: false
+  license: OGL v3.0
+  license_url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+- name: Access Now
+  url: https://www.accessnow.org/feed/
+  topic: Security
+  category: Security
+  section: News & analysis
+  tags: [security, privacy, digital-rights]
+  favicon: https://www.google.com/s2/favicons?sz=64&domain=accessnow.org
+  enabled: true
+  importance_bias: 0.95
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+- name: OpenSSF Blog
+  url: https://openssf.org/feed/
+  topic: Security
+  category: Security
+  section: News & analysis
+  tags: [security, open-source, supply-chain]
+  favicon: https://www.google.com/s2/favicons?sz=64&domain=openssf.org
+  enabled: true
+  importance_bias: 0.9
+  license: CC BY 3.0
+  license_url: https://creativecommons.org/licenses/by/3.0/
