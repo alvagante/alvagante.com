@@ -14,7 +14,7 @@
   section: International news
   tags: [geopolitics, bbc, world-news]
   favicon: https://www.google.com/s2/favicons?sz=64&domain=bbc.com
-  enabled: true
+  enabled: false
   importance_bias: 1.1
 - name: Al Jazeera — World
   url: https://www.aljazeera.com/xml/rss/all.xml
@@ -158,7 +158,7 @@
   section: Military & defense
   tags: [geopolitics, defense, military, policy]
   favicon: https://www.google.com/s2/favicons?sz=64&domain=defenseone.com
-  enabled: true
+  enabled: false
   importance_bias: 0.95
 - name: Breaking Defense
   url: https://breakingdefense.com/feed/

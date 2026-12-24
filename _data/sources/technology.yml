@@ -5,7 +5,7 @@
   section: Consumer tech
   tags: [technology, gadgets, consumer]
   favicon: https://www.google.com/s2/favicons?sz=64&domain=theverge.com
-  enabled: true
+  enabled: false
   importance_bias: 1.1
 - name: Ars Technica
   url: https://feeds.arstechnica.com/arstechnica/index
@@ -14,7 +14,7 @@
   section: Consumer tech
   tags: [technology, hardware, software]
   favicon: https://www.google.com/s2/favicons?sz=64&domain=arstechnica.com
-  enabled: true
+  enabled: false
   importance_bias: 1.0
 - name: TechCrunch
   url: https://techcrunch.com/feed/

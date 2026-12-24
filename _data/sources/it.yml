@@ -5,7 +5,7 @@
   section: Engineering
   tags: [it, infrastructure, engineering]
   favicon: https://www.google.com/s2/favicons?sz=64&domain=arstechnica.com
-  enabled: true
+  enabled: false
   importance_bias: 1.0
 - name: GitHub Blog
   url: https://github.blog/feed/
@@ -23,7 +23,7 @@
   section: Industry news
   tags: [it, software, industry]
   favicon: https://www.google.com/s2/favicons?sz=64&domain=theregister.com
-  enabled: true
+  enabled: false
   importance_bias: 0.95
 - name: InfoQ
   url: https://feed.infoq.com
@@ -41,7 +41,7 @@
   section: Open source
   tags: [it, open-source, development]
   favicon: https://www.google.com/s2/favicons?sz=64&domain=changelog.com
-  enabled: true
+  enabled: false
   importance_bias: 0.9
 - name: Netflix Tech Blog
   url: https://netflixtechblog.com/feed
@@ -70,6 +70,8 @@
   favicon: https://www.google.com/s2/favicons?sz=64&domain=cncf.io
   enabled: true
   importance_bias: 0.95
+  license: CC BY 3.0
+  license_url: https://creativecommons.org/licenses/by/3.0/
 - name: AWS Blog
   url: https://aws.amazon.com/blogs/aws/feed/
   topic: IT
@@ -97,6 +99,8 @@
   favicon: https://www.google.com/s2/favicons?sz=64&domain=kubernetes.io
   enabled: true
   importance_bias: 1.0
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
 - name: Docker Blog
   url: https://www.docker.com/blog/feed/
   topic: IT
@@ -140,7 +144,7 @@
   section: Communities
   tags: [it, programming, systems, community]
   favicon: https://www.google.com/s2/favicons?sz=64&domain=lobste.rs
-  enabled: true
+  enabled: false
   importance_bias: 0.95
 - name: TLDR Tech
   url: https://tldr.tech/api/rss/tech

@@ -77,7 +77,7 @@
   section: News & analysis
   tags: [security, vulnerabilities, research]
   favicon: https://www.google.com/s2/favicons?sz=64&domain=arstechnica.com
-  enabled: true
+  enabled: false
   importance_bias: 1.1
 - name: CyberScoop
   url: https://cyberscoop.com/feed/
@@ -122,7 +122,7 @@
   section: News & analysis
   tags: [security, news, commentary]
   favicon: https://www.google.com/s2/favicons?sz=64&domain=grahamcluley.com
-  enabled: true
+  enabled: false
   importance_bias: 0.9
 - name: Risky Bulletin
   url: https://risky.biz/feeds/risky-business-news

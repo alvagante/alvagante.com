@@ -43,6 +43,7 @@
   favicon: https://www.google.com/s2/favicons?sz=64&domain=news.mit.edu
   enabled: true
   importance_bias: 1.0
+  images: false
 - name: HuggingFace Blog
   url: https://huggingface.co/blog/feed.xml
   topic: AI

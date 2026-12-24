@@ -7,6 +7,8 @@
   favicon: https://www.google.com/s2/favicons?sz=64&domain=federalreserve.gov
   enabled: true
   importance_bias: 1.15
+  license: Public domain
+  license_url: https://www.federalreserve.gov/disclaimer.htm
 - name: Liberty Street Economics
   url: https://libertystreeteconomics.newyorkfed.org/feed/
   topic: Economy
@@ -86,7 +88,7 @@
   section: Finance & political economy
   tags: [economy, finance, political-economy, commentary]
   favicon: https://www.google.com/s2/favicons?sz=64&domain=nakedcapitalism.com
-  enabled: true
+  enabled: false
   importance_bias: 0.9
 - name: Calculated Risk
   url: https://www.calculatedriskblog.com/feeds/posts/default
@@ -115,6 +117,8 @@
   favicon: https://www.google.com/s2/favicons?sz=64&domain=ourworldindata.org
   enabled: true
   importance_bias: 1.05
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
 - name: NBER New Working Papers
   url: https://www.nber.org/rss/new.xml
   topic: Economy

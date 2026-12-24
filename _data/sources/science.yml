@@ -25,6 +25,8 @@
   favicon: https://www.google.com/s2/favicons?sz=64&domain=nasa.gov
   enabled: true
   importance_bias: 1.0
+  license: Generally not copyrighted in the US
+  license_url: https://www.nasa.gov/nasa-brand-center/images-and-media/
 - name: Ars Technica — Science
   url: https://feeds.arstechnica.com/arstechnica/science
   topic: Science
@@ -32,7 +34,7 @@
   section: General science
   tags: [science, research, analysis]
   favicon: https://www.google.com/s2/favicons?sz=64&domain=arstechnica.com
-  enabled: true
+  enabled: false
   importance_bias: 0.95
 - name: Quanta Magazine
   url: https://api.quantamagazine.org/feed/
@@ -133,6 +135,8 @@
   favicon: https://www.google.com/s2/favicons?sz=64&domain=plos.org
   enabled: true
   importance_bias: 0.85
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
 - name: Universe Today
   url: https://www.universetoday.com/rss.xml
   topic: Science
