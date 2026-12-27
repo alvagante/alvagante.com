@@ -1,0 +1,31 @@
+{% assign nav_interests = site.data.link_topics | where: "slug", "interests" | first %}
+{% assign nav_total = 0 %}
+{% for nav_child in nav_interests.children %}
+  {% assign nav_topic_data = site.data.links[nav_child.data_key][nav_child.slug] %}
+  {% for nav_cat in nav_topic_data %}
+    {% assign nav_total = nav_total | plus: nav_cat[1].size %}
+  {% endfor %}
+{% endfor %}
+<span class="nav-parent nav-parent--mega">
+  <a class="nav-parent-title" href="{{ '/links/' | relative_url }}"{% if page.url == '/links/' %} aria-current="page"{% endif %}>Links</a>
+  <div class="nav-megapanel" role="group" aria-label="The link directory">
+    <div class="nav-megapanel__head">
+      <span class="nav-megapanel__label">{{ nav_interests.children.size }} topics, {{ nav_total }} links</span>
+      <a href="{{ '/links/' | relative_url }}">Open directory</a>
+    </div>
+    <ul class="compact-list compact-list--counted">
+      {% for child in nav_interests.children %}
+        {% assign child_data = site.data.links[child.data_key][child.slug] %}
+        {% assign child_links = 0 %}
+        {% for cat_pair in child_data %}
+          {% assign child_links = child_links | plus: cat_pair[1].size %}
+        {% endfor %}
+        <li>
+          <a href="{{ '/' | append: child.slug | append: '/' | relative_url }}">{{ child.title }}</a>
+          <span>{{ child.description }}</span>
+          <span class="num compact-list__count">{{ child_links }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</span>

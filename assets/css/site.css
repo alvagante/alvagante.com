@@ -12,6 +12,8 @@
 /* Hallmark · dropped alvagante-logo.png · the owner asked for projects in a condensed top band, so the square logo left the page; the header keeps the horizontal logo */
 /* Hallmark · waive 44c · a condensed projects and notes band sits above the front page by owner request · the owner put projects and posts at the top, so the front page sheet starts below them and runs past the fold */
 /* Hallmark · waive 59 · the top band is parted from the front page by a hairline rule · a dense condensed band reads as part of the masthead, so it takes a rule instead of a section gap */
+/* Hallmark · owner request · My projects and the AI Engineer column moved off the page into nav hover panels · the home page opens on the newspaper directly */
+/* Hallmark · owner request · the link directory table moved off the home page into the Links hover panel · the home page keeps the newspaper and the story lists */
 @import url("./fonts.css");
 @import url("./tokens.css");
 @import url("./base.css");
@@ -199,6 +201,45 @@ body:not(.home) main {
 
 .nav-dropdown a:hover { background: var(--color-paper-2); }
 
+/* Menu panels: My projects and the AI Engineer column, surfaced from the nav */
+
+button.nav-parent-title {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+
+.nav-megapanel {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: var(--z-dropdown);
+  width: min(40rem, calc(100vw - 2 * var(--space-md)));
+  padding: var(--space-md) var(--space-lg) var(--space-lg);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-top: var(--rule-bar) solid var(--color-ink);
+  background: var(--color-sheet);
+}
+
+.nav-parent:hover .nav-megapanel,
+.nav-parent:focus-within .nav-megapanel { display: block; }
+
+.nav-megapanel__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-md);
+  padding-bottom: var(--space-2xs);
+  margin-bottom: var(--space-2xs);
+  border-bottom: var(--rule-bar) solid var(--color-rule-2);
+}
+
+.nav-megapanel__head a { font-size: var(--text-sm); }
+.nav-megapanel__label { color: var(--color-muted); font-size: var(--text-sm); }
+
 .site-footer {
   padding-block: var(--space-3xl);
   background: var(--color-ink);
@@ -242,32 +283,7 @@ body:not(.home) main {
 .site-footer a:hover { text-decoration-color: var(--color-on-ink); }
 .site-footer a:focus-visible { outline-color: var(--color-focus-on-ink); }
 
-/* Home: projects and notes, condensed */
-
-.masthead {
-  padding-block: var(--space-lg);
-  border-bottom: var(--rule-hair) solid var(--color-rule);
-}
-
-.masthead__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: var(--space-2xl);
-  align-items: start;
-}
-
-.masthead__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-xs) var(--space-md);
-  padding-bottom: var(--space-xs);
-  border-bottom: var(--rule-bar) solid var(--color-rule-2);
-}
-
-.masthead__head h2 { font-size: var(--text-lg); letter-spacing: 0; }
-.masthead__head > a { font-size: var(--text-sm); }
+/* Home: projects and notes in the nav, condensed */
 
 .compact-list {
   margin: 0;
@@ -294,6 +310,9 @@ body:not(.home) main {
 .compact-list span { color: var(--color-muted); }
 .compact-list--dated li { grid-template-columns: 6.5rem minmax(0, 1fr); }
 .compact-list--dated time { color: var(--color-muted); font-size: var(--text-xs); }
+
+.compact-list--counted li { grid-template-columns: minmax(0, 12rem) minmax(0, 1fr) auto; }
+.compact-list__count { align-self: baseline; justify-self: end; color: var(--color-muted); font-size: var(--text-xs); white-space: nowrap; }
 
 .social-links {
   display: flex;
@@ -586,34 +605,6 @@ body:not(.home) main {
 
 .story__date,
 .story__score { color: var(--color-ink-2); font-size: var(--text-sm); text-align: right; }
-
-/* Home: the link directory */
-
-.directory {
-  padding-block: var(--section-gap-s);
-  background: var(--color-paper-2);
-}
-
-.directory__table tbody th a {
-  font: 600 var(--text-title)/1.2 var(--font-display);
-  letter-spacing: var(--tracking-display);
-  text-decoration-color: var(--color-accent);
-}
-
-.directory__table tbody th,
-.directory__table tbody td { padding-block: var(--space-md); }
-.directory__table tbody th { width: 22%; }
-.directory__about { max-width: 60ch; color: var(--color-ink-2); }
-.directory__table td.num { font-size: var(--text-lg); }
-
-.directory__table tfoot th,
-.directory__table tfoot td {
-  border-top: var(--rule-bar) solid var(--color-rule-2);
-  color: var(--color-ink);
-  font-weight: 500;
-}
-
-.directory__table tfoot td.num { font-size: var(--text-lg); }
 
 /* Shared page parts (/links/, /news/, topic pages, posts, legal) */
 
@@ -1088,7 +1079,6 @@ code {
 @media (max-width: 60rem) {
   .front { padding-block: var(--space-xl); }
   .front__grid,
-  .masthead__grid,
   .split-head,
   .site-footer__inner { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .legal-nav { justify-content: flex-start; }
@@ -1099,15 +1089,6 @@ code {
     gap: var(--space-2xs) var(--space-md);
   }
   .story__date { display: none; }
-
-  .directory__table thead .directory__about,
-  .directory__table tfoot .directory__about { display: none; }
-  .directory__table tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; column-gap: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); }
-  .directory__table tbody tr:first-child { border-top: 0; }
-  .directory__table tbody th,
-  .directory__table tbody td { border-top: 0; }
-  .directory__table tbody th { width: auto; }
-  .directory__table tbody .directory__about { grid-column: 1 / -1; grid-row: 2; padding-top: 0; color: var(--color-muted); font-size: var(--text-sm); }
 }
 
 @media (max-width: 760px) {
@@ -1121,6 +1102,11 @@ code {
   .brand span { display: none; }
   .brand img { height: 40px; }
 
+  /* Panels anchor to the header: the scrollable nav would clip them, a static parent escapes it. */
+  .nav-parent { position: static; }
+  .nav-dropdown { left: var(--space-sm); right: var(--space-sm); }
+  .nav-megapanel { left: var(--space-sm); right: var(--space-sm); width: auto; }
+
   .page-head,
   .section-head,
   .digest-day header { flex-direction: column; align-items: stretch; }
@@ -1130,7 +1116,8 @@ code {
   .topic-section > header { grid-template-columns: minmax(0, 1fr); position: static; }
 
   .compact-list li,
-  .compact-list--dated li { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .compact-list--dated li,
+  .compact-list--counted li { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .ledger tbody th { white-space: normal; }
 }
 
